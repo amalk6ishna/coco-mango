@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Coco Mango daily closing report and stock management">
+  <title>Coco Mango</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-view="dashboard" aria-label="Coco Mango home">
+      <span class="brand-mark">CM</span><span><b>COCO MANGO</b><small>DAILY OPERATIONS</small></span>
+    </button>
+    <span id="connection" class="status"><i></i> Offline ready</span>
+  </header>
+
+  <main>
+    <section id="dashboard" class="view active">
+      <div class="page-heading">
+        <div><p class="eyebrow" id="todayLabel">TODAY</p><h1>Good day.</h1><p class="muted">Your daily business overview.</p></div>
+        <button class="primary" id="startReport">＋ New closing</button>
+      </div>
+      <div class="metric-grid">
+        <article class="metric"><span>Today's sales</span><strong id="dashSales">₹0</strong><small>Sales revenue</small></article>
+        <article class="metric"><span>Today's expenses</span><strong id="dashExpenses">₹0</strong><small>Recorded expenses</small></article>
+        <article class="metric highlight"><span>Today's net profit</span><strong id="dashProfit">₹0</strong><small>Sales less expenses</small></article>
+        <article class="metric"><span>Products sold</span><strong id="dashQty">0</strong><small>Total units</small></article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Recent closings</h2></div><button class="text-button" data-view="history">View all →</button></div>
+      <div id="recentReports" class="report-list"></div>
+      <div class="section-heading monthly-heading"><div><p class="eyebrow">PERFORMANCE</p><h2>Monthly sales performance</h2><p class="muted">Track revenue, expenses and profit by month.</p></div><input id="monthPicker" type="month" aria-label="Choose performance month"></div>
+      <div class="monthly-metrics" id="monthlyMetrics"></div>
+      <div class="chart-card"><div class="chart-title"><b>Daily sales</b><span>Revenue by closing date</span></div><div id="monthlyChart" class="monthly-chart"></div><div class="chart-legend"><span><i></i> Sales revenue</span></div></div>
+      <div class="note-card"><span class="note-icon">↗</span><div><b>Your data stays on this device</b><p>Back up your reports regularly using Settings. This app does not sync between devices.</p></div></div>
+    </section>
+
+    <section id="closing" class="view">
+      <div class="page-heading compact"><div><p class="eyebrow">DAILY OPERATIONS</p><h1 id="closingTitle">New closing</h1><p class="muted">Enter today's stock and expenses.</p></div><button class="ghost" data-view="dashboard">✕</button></div>
+      <div class="form-top"><label class="field-label" for="reportDate">Closing date</label><input id="reportDate" type="date"></div>
+      <div class="section-heading"><div><p class="eyebrow">01 / INVENTORY</p><h2>Stock entry</h2><p class="muted">All products in one place. Enter quantities; blank means zero.</p></div></div>
+      <div class="table-wrap">
+        <table class="stock-table">
+          <thead><tr><th>Product</th><th>Opening</th><th>Added</th><th>Closing</th><th>Damage</th><th>Staff</th></tr></thead>
+          <tbody id="stockRows"></tbody>
+        </table>
+      </div>
+      <div id="stockErrors" class="error-box" hidden></div>
+      <div class="section-heading sales-heading"><div><p class="eyebrow">LIVE CALCULATION</p><h2>Sales summary</h2></div><span class="live-pill">● LIVE</span></div>
+      <div class="table-wrap">
+        <table class="sales-table"><thead><tr><th>Product</th><th>Sold</th><th>Price</th><th>Revenue</th></tr></thead><tbody id="salesRows"></tbody></table>
+      </div>
+      <div class="totals-strip"><span>Total quantity sold <b id="totalSold">0</b></span><span>Total sales <b id="totalSales">₹0</b></span></div>
+
+      <div class="section-heading"><div><p class="eyebrow">02 / OUTGOINGS</p><h2>Expenses</h2><p class="muted">Add amounts spent today.</p></div></div>
+      <div id="expenseRows" class="expense-grid"></div>
+      <label class="field-label" for="expenseNote">Additional notes <span class="optional">OPTIONAL</span></label>
+      <textarea id="expenseNote" rows="2" placeholder="Any details about today's expenses…"></textarea>
+      <div class="expense-total"><span>Total expenses</span><strong id="totalExpenses">₹0</strong></div>
+
+      <div class="section-heading"><div><p class="eyebrow">03 / RESULT</p><h2>Closing summary</h2></div></div>
+      <div class="profit-card">
+        <span>NET PROFIT</span><strong id="netProfit">₹0</strong><small id="profitCaption">Revenue less expenses</small>
+      </div>
+      <div class="summary-mini" id="stockMini"></div>
+      <div class="action-row"><button class="secondary" id="saveDraft">Save draft</button><button class="primary" id="finalise">Finalise report →</button></div>
+      <p class="fine-print">Finalising locks this date to one report. You can edit or delete it later from Report history.</p>
+    </section>
+
+    <section id="history" class="view">
+      <div class="page-heading"><div><p class="eyebrow">ARCHIVE</p><h1>Report history</h1><p class="muted">Your previous daily closings.</p></div></div>
+      <div class="search-row"><input id="historySearch" type="search" placeholder="Search by date (YYYY-MM-DD)"><button class="secondary" id="compareBtn">Compare</button></div>
+      <div id="historyList" class="report-list"></div>
+      <div id="comparePanel" class="compare-panel" hidden></div>
+    </section>
+
+    <section id="settings" class="view">
+      <div class="page-heading"><div><p class="eyebrow">PREFERENCES & SAFETY</p><h1>Settings</h1><p class="muted">Back up and protect your business data.</p></div></div>
+      <div class="settings-card"><div><b>Download backup</b><p>Export all reports and the current draft as a JSON file.</p></div><button class="secondary" id="backupBtn">Export JSON</button></div>
+      <div class="settings-card"><div><b>Restore backup</b><p>Import a previous JSON backup. Matching report dates will be replaced.</p></div><button class="secondary" id="restoreBtn">Choose file</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+      <div class="settings-card"><div><b>About this app</b><p>Free, local-first Coco Mango closing tool. No login, paid API or server database.</p></div><span class="version">v1.0</span></div>
+      <div class="warning-card">Important: reports are stored in this browser on this device. Clearing Chrome site data or losing the device may erase them. Export a JSON backup regularly.</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item selected" data-view="dashboard"><span>⌂</span>Home</button>
+    <button class="nav-item" data-view="closing"><span>＋</span>Closing</button>
+    <button class="nav-item" data-view="history"><span>▤</span>History</button>
+    <button class="nav-item" data-view="settings"><span>⚙</span>Settings</button>
+  </nav>
+
+  <dialog id="reportDialog">
+    <div class="dialog-head"><div><p class="eyebrow">CLOSING REPORT</p><h2 id="dialogTitle">Report</h2></div><button class="icon-button" id="closeDialog">✕</button></div>
+    <div id="dialogContent"></div>
+    <div class="dialog-actions"><button class="secondary" id="printReport">Print / PDF</button><button class="secondary" id="csvReport">Export CSV</button><button class="secondary" id="shareReport">Share</button></div>
+    <div class="dialog-actions"><button class="primary" id="downloadImage">↓ Download report image</button></div>
+    <div class="dialog-actions"><button class="ghost danger" id="deleteReport">Delete</button><button class="primary" id="editReport">Edit report</button></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
